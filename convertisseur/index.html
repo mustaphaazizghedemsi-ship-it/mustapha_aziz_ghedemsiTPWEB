@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convertisseur d'unités et de devises</title>
+    <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+    <nav class="tp-nav" aria-label="Projets du TP">
+        <ul>
+            <li><a href="../">🏠 Accueil</a></li>
+            <li><a href="../cv-portfolio/">CV</a></li>
+            <li><a href="../restaurant/">Restaurant</a></li>
+            <li><a href="../todo-list/">To-Do List</a></li>
+            <li><a href="../convertisseur/" aria-current="page">Convertisseur</a></li>
+            <li><a href="../pierre-feuille-ciseaux/">Pierre-Feuille-Ciseaux</a></li>
+        </ul>
+    </nav>
+    <header class="page-header">
+        <h1>Convertisseur</h1>
+        <p>Longueur, masse, température et devises.</p>
+    </header>
+
+    <main class="converter">
+        <nav class="categories" aria-label="Catégories de conversion">
+            <button type="button" class="category-btn active" data-category="longueur">📏 Longueur</button>
+            <button type="button" class="category-btn" data-category="masse">⚖️ Masse</button>
+            <button type="button" class="category-btn" data-category="temperature">🌡️ Température</button>
+            <button type="button" class="category-btn" data-category="devise">💱 Devises</button>
+        </nav>
+
+        <section class="panel" aria-labelledby="panel-title">
+            <h2 id="panel-title">Longueur</h2>
+
+            <div class="field">
+                <label for="input-value">Valeur à convertir</label>
+                <input type="text" id="input-value" inputmode="decimal" value="1" autocomplete="off">
+                <p id="error-message" class="error" aria-live="polite"></p>
+            </div>
+
+            <div class="units">
+                <div class="field">
+                    <label for="from-unit">De</label>
+                    <select id="from-unit"></select>
+                </div>
+                <button type="button" id="swap-btn" class="swap-btn" aria-label="Inverser les deux unités">⇄</button>
+                <div class="field">
+                    <label for="to-unit">Vers</label>
+                    <select id="to-unit"></select>
+                </div>
+            </div>
+
+            <output id="result" class="result" for="input-value from-unit to-unit" aria-live="polite"></output>
+            <p id="rate-note" class="note"></p>
+        </section>
+    </main>
+
+    <footer class="page-footer">
+        <p>Taux de change indicatifs, saisis dans un objet JavaScript – TP ESEN 2026</p>
+    </footer>
+
+    <script src="js/script.js?v=2"></script>
+</body>
+</html>

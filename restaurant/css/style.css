@@ -1,0 +1,385 @@
+/* ===== Base ===== */
+:root {
+    --primary: #9a3412;
+    --primary-dark: #7c2d12;
+    --cream: #fff7ed;
+    --text: #292524;
+    --muted: #57534e;
+    --error: #b91c1c;
+    --success: #15803d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--text);
+    background: var(--cream);
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ===== Barre de navigation ===== */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--primary-dark);
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0.8rem 1rem;
+}
+
+.logo {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-menu a {
+    color: #fff;
+    text-decoration: none;
+    padding: 0.3rem 0;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s;
+}
+
+.nav-menu a:hover,
+.nav-menu a:focus {
+    border-color: #fdba74;
+}
+
+/* Bouton hamburger, caché sur grand écran */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.4rem;
+}
+
+.bar {
+    display: block;
+    width: 26px;
+    height: 3px;
+    background: #fff;
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+/* Animation en « X » quand le menu est ouvert */
+.menu-toggle.open .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle.open .bar:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.open .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ===== Accueil ===== */
+.hero {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url("../images/hero.svg") center / cover;
+    padding: 2rem 1rem;
+}
+
+.hero h1 {
+    font-size: 2.8rem;
+    margin: 0 0 0.5rem;
+}
+
+.hero-content {
+    max-width: 40rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.7rem 1.6rem;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 2rem;
+    font-size: 1rem;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn:hover {
+    background: var(--primary-dark);
+}
+
+/* ===== Sections ===== */
+.section {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 3rem 1rem;
+}
+
+.section h2 {
+    text-align: center;
+    color: var(--primary-dark);
+    font-size: 2rem;
+}
+
+/* ===== Carte des plats en Grid ===== */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 1.5rem;
+}
+
+.dish {
+    background: #fff;
+    border-radius: 0.8rem;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.dish:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+.dish img {
+    width: 100%;
+    transition: transform 0.4s;
+}
+
+.dish:hover img {
+    transform: scale(1.05);
+}
+
+.dish-body {
+    padding: 1rem;
+}
+
+.dish-body h3 {
+    margin: 0 0 0.3rem;
+}
+
+.price {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1.15rem;
+}
+
+/* ===== À propos ===== */
+.about {
+    background: #fff;
+    border-radius: 1rem;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+.about-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.8rem;
+}
+
+.about-list li {
+    background: var(--cream);
+    padding: 0.8rem;
+    border-left: 4px solid var(--primary);
+}
+
+/* ===== Formulaire ===== */
+.reservation-form {
+    max-width: 30rem;
+    margin: 0 auto;
+    display: grid;
+    gap: 0.4rem;
+}
+
+.field label {
+    display: block;
+    font-weight: 700;
+}
+
+.field input {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #a8a29e;
+    border-radius: 0.4rem;
+    font: inherit;
+}
+
+.field input.invalid {
+    border-color: var(--error);
+}
+
+.error {
+    color: var(--error);
+    min-height: 1.2rem;
+    margin: 0.2rem 0 0;
+    font-size: 0.9rem;
+}
+
+.success {
+    color: var(--success);
+    font-weight: 700;
+}
+
+/* ===== Pied de page ===== */
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 1rem;
+    background: #292524;
+    color: #f5f5f4;
+    padding: 2rem 1rem 1rem;
+}
+
+.footer-block h2 {
+    font-size: 1.2rem;
+    color: #fdba74;
+}
+
+address {
+    font-style: normal;
+}
+
+.copyright {
+    width: 100%;
+    text-align: center;
+    color: #d6d3d1;
+    font-size: 0.9rem;
+}
+
+/* ===== Responsive : menu hamburger ===== */
+@media (max-width: 48rem) {
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: var(--primary-dark);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease;
+    }
+
+    .nav-menu.open {
+        max-height: 20rem;
+    }
+
+    .nav-menu li {
+        text-align: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .nav-menu a {
+        display: block;
+        padding: 0.8rem;
+    }
+
+    .site-header {
+        position: sticky;
+    }
+
+    .navbar {
+        position: relative;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== Barre de navigation entre les projets du TP ===== */
+.tp-nav {
+    position: relative;
+    z-index: 30;
+    width: 100%;
+    background: #0f172a;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 0.9rem;
+}
+
+.tp-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 0.5rem;
+    list-style: none;
+    margin: 0 auto;
+    padding: 0.4rem 0.5rem;
+}
+
+.tp-nav a {
+    display: block;
+    padding: 0.25rem 0.6rem;
+    border-radius: 1rem;
+    color: #e2e8f0;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.tp-nav a:hover,
+.tp-nav a:focus {
+    background: #334155;
+}
+
+.tp-nav a[aria-current="page"] {
+    background: #fbbf24;
+    color: #0f172a;
+    font-weight: 700;
+}

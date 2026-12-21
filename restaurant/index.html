@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dar Yasmine, restaurant de cuisine tunisienne">
+    <title>Dar Yasmine – Restaurant tunisien</title>
+    <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+    <nav class="tp-nav" aria-label="Projets du TP">
+        <ul>
+            <li><a href="../">🏠 Accueil</a></li>
+            <li><a href="../cv-portfolio/">CV</a></li>
+            <li><a href="../restaurant/" aria-current="page">Restaurant</a></li>
+            <li><a href="../todo-list/">To-Do List</a></li>
+            <li><a href="../convertisseur/">Convertisseur</a></li>
+            <li><a href="../pierre-feuille-ciseaux/">Pierre-Feuille-Ciseaux</a></li>
+        </ul>
+    </nav>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Navigation principale">
+            <a class="logo" href="#accueil">Dar Yasmine</a>
+            <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <ul id="nav-menu" class="nav-menu">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#carte">La carte</a></li>
+                <li><a href="#a-propos">À propos</a></li>
+                <li><a href="#reservation">Réservation</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="accueil" class="hero">
+            <div class="hero-content">
+                <h1>Bienvenue chez Dar Yasmine</h1>
+                <p>Une cuisine tunisienne authentique, préparée chaque jour avec des produits frais du marché.</p>
+                <a class="btn" href="#reservation">Réserver une table</a>
+            </div>
+        </section>
+
+        <section id="carte" class="section">
+            <h2>Notre carte</h2>
+            <div class="menu-grid">
+                <article class="dish">
+                    <img src="images/couscous.svg" alt="Assiette de couscous aux légumes" width="300" height="200">
+                    <div class="dish-body">
+                        <h3>Couscous à l'agneau</h3>
+                        <p>Semoule fine, agneau mijoté et légumes de saison.</p>
+                        <p class="price">28,000 DT</p>
+                    </div>
+                </article>
+                <article class="dish">
+                    <img src="images/brik.svg" alt="Brik doré à l'œuf" width="300" height="200">
+                    <div class="dish-body">
+                        <h3>Brik à l'œuf</h3>
+                        <p>Feuille de malsouka croustillante, œuf, thon et persil.</p>
+                        <p class="price">6,500 DT</p>
+                    </div>
+                </article>
+                <article class="dish">
+                    <img src="images/ojja.svg" alt="Poêlée d'ojja aux merguez" width="300" height="200">
+                    <div class="dish-body">
+                        <h3>Ojja merguez</h3>
+                        <p>Sauce tomate épicée, poivrons, œufs et merguez.</p>
+                        <p class="price">15,000 DT</p>
+                    </div>
+                </article>
+                <article class="dish">
+                    <img src="images/salade.svg" alt="Salade méchouia dans un bol" width="300" height="200">
+                    <div class="dish-body">
+                        <h3>Salade méchouia</h3>
+                        <p>Poivrons et tomates grillés, huile d'olive, œuf dur.</p>
+                        <p class="price">9,000 DT</p>
+                    </div>
+                </article>
+                <article class="dish">
+                    <img src="images/poisson.svg" alt="Poisson grillé avec citron" width="300" height="200">
+                    <div class="dish-body">
+                        <h3>Daurade grillée</h3>
+                        <p>Daurade du jour, frites maison et salade.</p>
+                        <p class="price">32,000 DT</p>
+                    </div>
+                </article>
+                <article class="dish">
+                    <img src="images/dessert.svg" alt="Assiette de makroudh au miel" width="300" height="200">
+                    <div class="dish-body">
+                        <h3>Makroudh &amp; thé à la menthe</h3>
+                        <p>Pâtisserie aux dattes et thé aux pignons.</p>
+                        <p class="price">7,500 DT</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="a-propos" class="section about">
+            <h2>À propos</h2>
+            <div class="about-grid">
+                <p>Fondé en 2010 dans la médina de Tunis, Dar Yasmine perpétue les recettes familiales transmises de génération en génération. Notre chef sélectionne chaque matin les meilleurs produits du marché central.</p>
+                <ul class="about-list">
+                    <li><strong>15 ans</strong> de savoir-faire</li>
+                    <li><strong>60 couverts</strong> dans un patio traditionnel</li>
+                    <li><strong>100 %</strong> fait maison</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="reservation" class="section">
+            <h2>Réservation</h2>
+            <form id="reservation-form" class="reservation-form" novalidate>
+                <div class="field">
+                    <label for="res-name">Nom complet</label>
+                    <input type="text" id="res-name" name="name" autocomplete="name">
+                    <p class="error" id="res-name-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                    <label for="res-date">Date</label>
+                    <input type="date" id="res-date" name="date">
+                    <p class="error" id="res-date-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                    <label for="res-people">Nombre de personnes</label>
+                    <input type="number" id="res-people" name="people" min="1" max="12">
+                    <p class="error" id="res-people-error" aria-live="polite"></p>
+                </div>
+                <button type="submit" class="btn">Réserver</button>
+                <p class="success" id="res-success" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <section class="footer-block">
+            <h2>Horaires</h2>
+            <p>Mardi – Dimanche : 12h00 – 15h00 / 19h00 – 23h00</p>
+            <p>Fermé le lundi</p>
+        </section>
+        <section class="footer-block">
+            <h2>Coordonnées</h2>
+            <address>
+                12 rue du Jasmin, Médina, Tunis<br>
+                Tél. : +216 71 000 000<br>
+                contact@dar-yasmine.tn
+            </address>
+        </section>
+        <p class="copyright">&copy; 2026 Dar Yasmine – restaurant imaginaire (TP ESEN)</p>
+    </footer>
+
+    <script src="js/script.js?v=2"></script>
+</body>
+</html>

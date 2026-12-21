@@ -1,0 +1,288 @@
+/* ===== Base ===== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #111827;
+    color: #f9fafb;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-header {
+    text-align: center;
+    padding: 1.5rem 1rem 0.5rem;
+}
+
+.page-header h1 {
+    margin: 0;
+    color: #fbbf24;
+}
+
+.game {
+    flex: 1;
+    width: 100%;
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+/* ===== Scores ===== */
+.scoreboard {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.score-card {
+    flex: 1;
+    max-width: 12rem;
+    background: #1f2937;
+    border-radius: 1rem;
+    text-align: center;
+    padding: 0.8rem;
+}
+
+.score-card h2 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #d1d5db;
+}
+
+.score {
+    font-size: 2.6rem;
+    font-weight: 700;
+    margin: 0.2rem 0 0;
+}
+
+.score.bump {
+    animation: bump 0.4s ease;
+}
+
+@keyframes bump {
+    50% {
+        transform: scale(1.4);
+        color: #fbbf24;
+    }
+}
+
+.versus {
+    font-weight: 700;
+    color: #9ca3af;
+}
+
+/* ===== Arène ===== */
+.arena {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.hand-box {
+    margin: 0;
+    text-align: center;
+}
+
+.hand {
+    font-size: 4rem;
+    margin: 0;
+    width: 7rem;
+    height: 7rem;
+    line-height: 7rem;
+    background: #1f2937;
+    border-radius: 50%;
+}
+
+/* Animation de « secousse » à chaque manche */
+.hand.shake {
+    animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateY(0); }
+    25% { transform: translateY(-14px); }
+    50% { transform: translateY(0); }
+    75% { transform: translateY(-14px); }
+}
+
+.hand-box figcaption {
+    margin-top: 0.4rem;
+    color: #d1d5db;
+}
+
+.round-result {
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-align: center;
+    min-height: 2rem;
+    margin: 0;
+}
+
+.round-result.win {
+    color: #4ade80;
+}
+
+.round-result.lose {
+    color: #f87171;
+}
+
+.round-result.draw {
+    color: #fbbf24;
+}
+
+/* ===== Boutons de choix ===== */
+.choices {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.choice-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    width: 7rem;
+    padding: 0.8rem;
+    background: #374151;
+    color: #f9fafb;
+    border: 2px solid transparent;
+    border-radius: 1rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.choice-btn:hover:not(:disabled),
+.choice-btn:focus-visible {
+    transform: translateY(-5px);
+    border-color: #fbbf24;
+}
+
+.choice-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.choice-icon {
+    font-size: 2.5rem;
+}
+
+.reset-btn {
+    padding: 0.7rem 1.6rem;
+    background: #fbbf24;
+    color: #111827;
+    border: none;
+    border-radius: 2rem;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.reset-btn:hover {
+    background: #f59e0b;
+}
+
+/* ===== Historique ===== */
+.history {
+    width: 100%;
+    background: #1f2937;
+    border-radius: 1rem;
+    padding: 0.5rem 1rem;
+}
+
+.history h2 {
+    font-size: 1.1rem;
+}
+
+.history-list {
+    max-height: 12rem;
+    overflow-y: auto;
+    list-style: none;
+    padding-left: 0;
+    margin: 0 0 0.5rem;
+}
+
+.history-list li {
+    padding: 0.2rem 0;
+    border-bottom: 1px solid #374151;
+}
+
+.page-footer {
+    text-align: center;
+    color: #9ca3af;
+    font-size: 0.85rem;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 30rem) {
+    .hand {
+        width: 5.5rem;
+        height: 5.5rem;
+        line-height: 5.5rem;
+        font-size: 3rem;
+    }
+
+    .arena {
+        gap: 1rem;
+    }
+
+    .choice-btn {
+        width: 5.5rem;
+    }
+
+    .page-header h1 {
+        font-size: 1.5rem;
+    }
+}
+
+/* ===== Barre de navigation entre les projets du TP ===== */
+.tp-nav {
+    position: relative;
+    z-index: 30;
+    width: 100%;
+    background: #0f172a;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 0.9rem;
+}
+
+.tp-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 0.5rem;
+    list-style: none;
+    margin: 0 auto;
+    padding: 0.4rem 0.5rem;
+}
+
+.tp-nav a {
+    display: block;
+    padding: 0.25rem 0.6rem;
+    border-radius: 1rem;
+    color: #e2e8f0;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.tp-nav a:hover,
+.tp-nav a:focus {
+    background: #334155;
+}
+
+.tp-nav a[aria-current="page"] {
+    background: #fbbf24;
+    color: #0f172a;
+    font-weight: 700;
+}

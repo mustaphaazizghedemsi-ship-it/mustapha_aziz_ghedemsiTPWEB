@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+    <nav class="tp-nav" aria-label="Projets du TP">
+        <ul>
+            <li><a href="../">🏠 Accueil</a></li>
+            <li><a href="../cv-portfolio/">CV</a></li>
+            <li><a href="../restaurant/">Restaurant</a></li>
+            <li><a href="../todo-list/" aria-current="page">To-Do List</a></li>
+            <li><a href="../convertisseur/">Convertisseur</a></li>
+            <li><a href="../pierre-feuille-ciseaux/">Pierre-Feuille-Ciseaux</a></li>
+        </ul>
+    </nav>
+    <main class="app">
+        <header class="app-header">
+            <h1>Ma To-Do List</h1>
+            <p class="subtitle">Organisez vos tâches, elles sont sauvegardées automatiquement.</p>
+        </header>
+
+        <section class="add-section" aria-label="Ajouter une tâche">
+            <form id="todo-form" class="todo-form" novalidate>
+                <label for="todo-input" class="visually-hidden">Nouvelle tâche</label>
+                <input type="text" id="todo-input" placeholder="Ex. : réviser le cours de JavaScript" maxlength="120" autocomplete="off">
+                <button type="submit" class="btn-add">Ajouter</button>
+            </form>
+            <p id="form-error" class="error" aria-live="polite"></p>
+        </section>
+
+        <nav class="filters" aria-label="Filtrer les tâches">
+            <button type="button" class="filter-btn active" data-filter="all">Toutes</button>
+            <button type="button" class="filter-btn" data-filter="active">Actives</button>
+            <button type="button" class="filter-btn" data-filter="completed">Terminées</button>
+        </nav>
+
+        <section aria-label="Liste des tâches">
+            <ul id="todo-list" class="todo-list"></ul>
+            <p id="empty-message" class="empty-message">Aucune tâche à afficher.</p>
+        </section>
+
+        <footer class="app-footer">
+            <p id="remaining-count" aria-live="polite">0 tâche restante</p>
+            <button type="button" id="clear-completed" class="btn-link">Supprimer les terminées</button>
+        </footer>
+    </main>
+
+    <script src="js/script.js?v=2"></script>
+</body>
+</html>

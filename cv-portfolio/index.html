@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CV et portfolio personnel">
+    <title>CV – Prénom Nom</title>
+    <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+    <nav class="tp-nav" aria-label="Projets du TP">
+        <ul>
+            <li><a href="../">🏠 Accueil</a></li>
+            <li><a href="../cv-portfolio/" aria-current="page">CV</a></li>
+            <li><a href="../restaurant/">Restaurant</a></li>
+            <li><a href="../todo-list/">To-Do List</a></li>
+            <li><a href="../convertisseur/">Convertisseur</a></li>
+            <li><a href="../pierre-feuille-ciseaux/">Pierre-Feuille-Ciseaux</a></li>
+        </ul>
+    </nav>
+    <header class="site-header">
+        <nav class="main-nav" aria-label="Navigation principale">
+            <a class="brand" href="#accueil">P. Nom</a>
+            <ul class="nav-links">
+                <li><a href="#formation">Formation</a></li>
+                <li><a href="#experiences">Expériences</a></li>
+                <li><a href="#competences">Compétences</a></li>
+                <li><a href="#projets">Projets</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Basculer le mode sombre">🌙</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="accueil" class="hero">
+            <img class="hero-photo" src="images/photo.svg" alt="Avatar illustré de Prénom Nom" width="160" height="160">
+            <div class="hero-text">
+                <h1>Prénom Nom</h1>
+                <p class="hero-role">Étudiant(e) en économie numérique – ESEN La Manouba</p>
+                <p>Passionné(e) par le développement web, je conçois des interfaces simples, accessibles et responsives avec HTML, CSS et JavaScript.</p>
+                <a class="btn" href="#contact">Me contacter</a>
+            </div>
+        </section>
+
+        <section id="formation" class="section">
+            <h2>Formation</h2>
+            <div class="timeline">
+                <article class="card">
+                    <h3>Licence en Business Computing</h3>
+                    <p class="meta">ESEN – La Manouba · 2024 – aujourd'hui</p>
+                    <p>Programmation, bases de données, systèmes d'information et développement web.</p>
+                </article>
+                <article class="card">
+                    <h3>Baccalauréat Sciences de l'informatique</h3>
+                    <p class="meta">Lycée pilote · 2024</p>
+                    <p>Mention Bien.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="experiences" class="section">
+            <h2>Expériences &amp; stages</h2>
+            <div class="timeline">
+                <article class="card">
+                    <h3>Stage d'initiation – Développement web</h3>
+                    <p class="meta">Agence digitale, Tunis · Juillet 2025</p>
+                    <p>Intégration de maquettes en HTML/CSS et tests responsive.</p>
+                </article>
+                <article class="card">
+                    <h3>Bénévolat – Club informatique</h3>
+                    <p class="meta">ESEN · 2024 – 2025</p>
+                    <p>Animation d'ateliers d'initiation à HTML et à Git.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="competences" class="section">
+            <h2>Compétences</h2>
+            <ul class="skills">
+                <li class="skill">
+                    <span class="skill-name">HTML5</span>
+                    <span class="skill-bar"><span class="skill-fill" data-level="90"></span></span>
+                </li>
+                <li class="skill">
+                    <span class="skill-name">CSS3 (Flexbox, Grid)</span>
+                    <span class="skill-bar"><span class="skill-fill" data-level="80"></span></span>
+                </li>
+                <li class="skill">
+                    <span class="skill-name">JavaScript</span>
+                    <span class="skill-bar"><span class="skill-fill" data-level="70"></span></span>
+                </li>
+                <li class="skill">
+                    <span class="skill-name">Git &amp; GitHub</span>
+                    <span class="skill-bar"><span class="skill-fill" data-level="65"></span></span>
+                </li>
+                <li class="skill">
+                    <span class="skill-name">SQL</span>
+                    <span class="skill-bar"><span class="skill-fill" data-level="60"></span></span>
+                </li>
+            </ul>
+        </section>
+
+        <section id="projets" class="section">
+            <h2>Projets</h2>
+            <div class="projects">
+                <article class="card project">
+                    <h3>Restaurant Dar Yasmine</h3>
+                    <p>Site vitrine responsive avec menu hamburger et réservation.</p>
+                    <a href="../restaurant/">Voir le projet</a>
+                </article>
+                <article class="card project">
+                    <h3>To-Do List</h3>
+                    <p>Gestion de tâches avec sauvegarde dans localStorage et filtres.</p>
+                    <a href="../todo-list/">Voir le projet</a>
+                </article>
+                <article class="card project">
+                    <h3>Convertisseur</h3>
+                    <p>Conversion de longueurs, masses, températures et devises.</p>
+                    <a href="../convertisseur/">Voir le projet</a>
+                </article>
+                <article class="card project">
+                    <h3>Pierre-Feuille-Ciseaux</h3>
+                    <p>Jeu contre l'ordinateur, premier à 5 points.</p>
+                    <a href="../pierre-feuille-ciseaux/">Voir le projet</a>
+                </article>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <h2>Contact</h2>
+            <form id="contact-form" class="contact-form" novalidate>
+                <div class="field">
+                    <label for="contact-name">Nom</label>
+                    <input type="text" id="contact-name" name="name" autocomplete="name">
+                    <p class="error" id="contact-name-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                    <label for="contact-email">E-mail</label>
+                    <input type="email" id="contact-email" name="email" autocomplete="email">
+                    <p class="error" id="contact-email-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                    <label for="contact-message">Message</label>
+                    <textarea id="contact-message" name="message" rows="5"></textarea>
+                    <p class="error" id="contact-message-error" aria-live="polite"></p>
+                </div>
+                <button type="submit" class="btn">Envoyer</button>
+                <p class="success" id="contact-success" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Prénom Nom – TP Programmation Web, ESEN</p>
+    </footer>
+
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="Retour en haut">↑</button>
+
+    <script src="js/script.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pierre – Feuille – Ciseaux</title>
+    <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+    <nav class="tp-nav" aria-label="Projets du TP">
+        <ul>
+            <li><a href="../">🏠 Accueil</a></li>
+            <li><a href="../cv-portfolio/">CV</a></li>
+            <li><a href="../restaurant/">Restaurant</a></li>
+            <li><a href="../todo-list/">To-Do List</a></li>
+            <li><a href="../convertisseur/">Convertisseur</a></li>
+            <li><a href="../pierre-feuille-ciseaux/" aria-current="page">Pierre-Feuille-Ciseaux</a></li>
+        </ul>
+    </nav>
+    <header class="page-header">
+        <h1>Pierre – Feuille – Ciseaux</h1>
+        <p>Le premier à <strong>5 points</strong> remporte la partie !</p>
+    </header>
+
+    <main class="game">
+        <section class="scoreboard" aria-label="Scores">
+            <article class="score-card">
+                <h2>Vous</h2>
+                <p id="player-score" class="score">0</p>
+            </article>
+            <p class="versus">VS</p>
+            <article class="score-card">
+                <h2>Ordinateur</h2>
+                <p id="computer-score" class="score">0</p>
+            </article>
+        </section>
+
+        <section class="arena" aria-label="Choix de la manche">
+            <figure class="hand-box">
+                <p id="player-hand" class="hand">❔</p>
+                <figcaption>Votre choix</figcaption>
+            </figure>
+            <figure class="hand-box">
+                <p id="computer-hand" class="hand">❔</p>
+                <figcaption>Ordinateur</figcaption>
+            </figure>
+        </section>
+
+        <p id="round-result" class="round-result" aria-live="polite">Choisissez votre coup pour commencer.</p>
+
+        <section class="choices" aria-label="Votre coup">
+            <button type="button" class="choice-btn" data-choice="pierre">
+                <span class="choice-icon" aria-hidden="true">✊</span>
+                <span>Pierre</span>
+            </button>
+            <button type="button" class="choice-btn" data-choice="feuille">
+                <span class="choice-icon" aria-hidden="true">✋</span>
+                <span>Feuille</span>
+            </button>
+            <button type="button" class="choice-btn" data-choice="ciseaux">
+                <span class="choice-icon" aria-hidden="true">✌️</span>
+                <span>Ciseaux</span>
+            </button>
+        </section>
+
+        <button type="button" id="reset-btn" class="reset-btn">Rejouer / Réinitialiser</button>
+
+        <section class="history" aria-labelledby="history-title">
+            <h2 id="history-title">Historique des manches</h2>
+            <ul id="history-list" class="history-list"></ul>
+        </section>
+    </main>
+
+    <footer class="page-footer">
+        <p>TP Programmation Web – ESEN 2026</p>
+    </footer>
+
+    <script src="js/script.js?v=2"></script>
+</body>
+</html>

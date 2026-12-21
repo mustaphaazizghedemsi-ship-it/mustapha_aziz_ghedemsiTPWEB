@@ -1,0 +1,268 @@
+/* ===== Base ===== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #4338ca, #7c3aed);
+    color: #1f2937;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 1rem 2rem;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ===== Carte de l'application ===== */
+.app {
+    width: 100%;
+    max-width: 36rem;
+    background: #fff;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+.app-header h1 {
+    margin: 0;
+    color: #4338ca;
+}
+
+.subtitle {
+    color: #4b5563;
+    margin-top: 0.3rem;
+}
+
+/* ===== Formulaire d'ajout ===== */
+.todo-form {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.todo-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.7rem;
+    font-size: 1rem;
+    border: 2px solid #d1d5db;
+    border-radius: 0.5rem;
+}
+
+.todo-form input:focus {
+    outline: none;
+    border-color: #4338ca;
+}
+
+.btn-add {
+    padding: 0.7rem 1.2rem;
+    background: #4338ca;
+    color: #fff;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.btn-add:hover {
+    background: #3730a3;
+}
+
+.error {
+    color: #b91c1c;
+    min-height: 1.2rem;
+    margin: 0.3rem 0;
+    font-size: 0.9rem;
+}
+
+/* ===== Filtres ===== */
+.filters {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.filter-btn {
+    flex: 1;
+    padding: 0.5rem;
+    background: #eef2ff;
+    color: #3730a3;
+    border: 1px solid #c7d2fe;
+    border-radius: 0.5rem;
+    cursor: pointer;
+}
+
+.filter-btn.active {
+    background: #4338ca;
+    color: #fff;
+}
+
+/* ===== Liste ===== */
+.todo-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 0.3rem;
+    border-bottom: 1px solid #e5e7eb;
+    animation: appear 0.25s ease-out;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.todo-item input[type="checkbox"] {
+    width: 1.2rem;
+    height: 1.2rem;
+    accent-color: #4338ca;
+    cursor: pointer;
+}
+
+.todo-text {
+    flex: 1;
+    word-break: break-word;
+}
+
+/* Tâche terminée : style barré */
+.todo-item.completed .todo-text {
+    text-decoration: line-through;
+    color: #6b7280;
+}
+
+.edit-input {
+    flex: 1;
+    padding: 0.4rem;
+    font-size: 1rem;
+    border: 2px solid #4338ca;
+    border-radius: 0.4rem;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 0.2rem 0.4rem;
+    border-radius: 0.3rem;
+}
+
+.icon-btn:hover {
+    background: #f3f4f6;
+}
+
+.empty-message {
+    text-align: center;
+    color: #6b7280;
+    font-style: italic;
+}
+
+.empty-message.hidden {
+    display: none;
+}
+
+/* ===== Pied ===== */
+.app-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    color: #374151;
+}
+
+.btn-link {
+    background: none;
+    border: none;
+    color: #b91c1c;
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 0.95rem;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 30rem) {
+    body {
+        padding: 0 0.5rem 1rem;
+    }
+
+    .app {
+        padding: 1rem;
+    }
+
+    .todo-form {
+        flex-direction: column;
+    }
+}
+
+/* ===== Barre de navigation entre les projets du TP ===== */
+/* Ici le body a une marge intérieure : la barre la compense pour occuper toute la largeur */
+.tp-nav {
+    margin: 0 -1rem 2rem;
+    width: calc(100% + 2rem);
+    position: relative;
+    z-index: 30;
+    background: #0f172a;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 0.9rem;
+}
+
+.tp-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 0.5rem;
+    list-style: none;
+    margin: 0 auto;
+    padding: 0.4rem 0.5rem;
+}
+
+.tp-nav a {
+    display: block;
+    padding: 0.25rem 0.6rem;
+    border-radius: 1rem;
+    color: #e2e8f0;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.tp-nav a:hover,
+.tp-nav a:focus {
+    background: #334155;
+}
+
+.tp-nav a[aria-current="page"] {
+    background: #fbbf24;
+    color: #0f172a;
+    font-weight: 700;
+}
+
+@media (max-width: 30rem) {
+    .tp-nav {
+        margin: 0 -0.5rem 1rem;
+        width: calc(100% + 1rem);
+    }
+}
